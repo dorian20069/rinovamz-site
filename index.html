@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RinovAMZ — Launcher</title>
+<meta name="description" content="RinovAMZ launcher for Amazing Online: 13 servers, FPS counter, graphics presets, compressed textures. Download for Windows.">
+<style>
+  :root{
+    --bg:#3a3e46; --panel:#464b54; --panel2:#525862; --accent:#7aa2c4;
+    --accent2:#8eb4d2; --text:#eef1f5; --muted:#b4bac4; --border:#5c626e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Segoe UI',system-ui,Arial,sans-serif;
+    background:var(--bg); color:var(--text);
+    min-height:100vh; display:flex; flex-direction:column;
+  }
+  header{
+    background:var(--panel); border-bottom:1px solid var(--border);
+    padding:14px 24px; display:flex; align-items:center; justify-content:space-between;
+    position:sticky; top:0; z-index:10;
+  }
+  .logo{font-size:22px; font-weight:800; color:var(--accent); letter-spacing:1px}
+  .logo span{color:var(--text); font-weight:400}
+  .lang-switch{display:flex; gap:6px}
+  .lang-switch button{
+    background:transparent; border:1px solid var(--border); color:var(--muted);
+    padding:5px 12px; border-radius:6px; cursor:pointer; font-size:13px;
+  }
+  .lang-switch button.active{background:var(--accent); color:#181c22; border-color:var(--accent); font-weight:700}
+  main{flex:1; max-width:960px; margin:0 auto; padding:40px 24px; width:100%}
+  .hero{text-align:center; padding:24px 0 8px}
+  .hero h1{font-size:34px; margin-bottom:10px}
+  .hero h1 b{color:var(--accent)}
+  .hero p{color:var(--muted); font-size:16px; max-width:560px; margin:0 auto}
+  .dl-box{
+    background:var(--panel); border:1px solid var(--border); border-radius:12px;
+    padding:28px; text-align:center; margin:32px 0;
+  }
+  .btn-dl{
+    display:inline-block; background:var(--accent); color:#181c22;
+    font-size:18px; font-weight:700; padding:14px 44px; border-radius:10px;
+    text-decoration:none; border:none; cursor:pointer;
+  }
+  .btn-dl:hover{background:var(--accent2)}
+  .dl-note{color:var(--muted); font-size:13px; margin-top:12px}
+  .dl-meta{color:var(--muted); font-size:13px; margin-top:6px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:24px}
+  .card{background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:20px}
+  .card h3{color:var(--accent); font-size:15px; margin-bottom:8px}
+  .card p{color:var(--muted); font-size:13.5px; line-height:1.5}
+  .faq{margin-top:32px}
+  .faq h2{font-size:20px; margin-bottom:14px}
+  .faq details{
+    background:var(--panel); border:1px solid var(--border); border-radius:10px;
+    padding:14px 18px; margin-bottom:10px;
+  }
+  .faq summary{cursor:pointer; font-weight:600; font-size:14.5px}
+  .faq p{color:var(--muted); font-size:13.5px; margin-top:10px; line-height:1.55}
+  footer{
+    border-top:1px solid var(--border); padding:18px 24px; text-align:center;
+    color:var(--muted); font-size:12.5px;
+  }
+  .warn{
+    background:#4a3a3a; border:1px solid #7a5c5c; color:#f0d8d8;
+    border-radius:10px; padding:12px 16px; font-size:13px; margin-top:20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">RINOVA<span>MZ</span></div>
+  <div class="lang-switch">
+    <button id="btnRu" class="active" onclick="setLang('ru')">Русский</button>
+    <button id="btnEn" onclick="setLang('en')">English</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 id="t-title">Лаунчер <b>RinovAMZ</b></h1>
+    <p id="t-sub">Для Amazing Online: 13 серверов, счётчик FPS, пресеты графики и сжатые текстуры. Работает на Windows 7–11.</p>
+  </section>
+
+  <section class="dl-box">
+    <a class="btn-dl" id="dlBtn" href="download/RinovAMZ.exe" download>⬇ Скачать для Windows</a>
+    <div class="dl-note" id="t-dlNote">Файл: RinovAMZ.exe · ~55 КБ · Windows 10/11 (x64)</div>
+    <div class="dl-meta" id="t-dlMeta">Требуется установленная игра Amazing Online</div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h3 id="t-c1t">🎮 13 серверов</h3>
+      <p id="t-c1p">Актуальный список серверов подгружается с API Amazing Online. Выбор сервера и ник сохраняются.</p>
+    </div>
+    <div class="card">
+      <h3 id="t-c2t">⚡ Оптимизация</h3>
+      <p id="t-c2p">Пресеты графики (низкая/средняя/высокая), высокий приоритет процесса, схема питания и отключение эффектов Windows.</p>
+    </div>
+    <div class="card">
+      <h3 id="t-c3t">🖼 Сжатые текстуры</h3>
+      <p id="t-c3p">Применение сжатых текстур из папки на рабочем столе с автоматическим бэкапом originals и откатом.</p>
+    </div>
+    <div class="card">
+      <h3 id="t-c4t">📊 FPS-счётчик</h3>
+      <p id="t-c4p">Оверлей с реальным FPS (D3DKMT PresentCount) в углу экрана во время игры.</p>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2 id="t-faqTitle">Частые вопросы</h2>
+    <details>
+      <summary id="t-q1">Как установить?</summary>
+      <p id="t-a1">Скачайте RinovAMZ.exe и положите его в папку с игрой Amazing Online (рядом с amazing.exe) или запустите из любой папки — лаунчер сам найдёт игру.</p>
+    </details>
+    <details>
+      <summary id="t-q2">Нужна ли оригинальная игра?</summary>
+      <p id="t-a2">Да, лаунчер запускает установленную игру Amazing Online. Без неё запуск невозможен.</p>
+    </details>
+    <details>
+      <summary id="t-q3">Лаунчер блокирует антивирус?</summary>
+      <p id="t-a3">Лаунчер меняет настройки графики и системы (эффекты, питание, приоритет) — антивирусы могут ругаться. Это нормально, но решайте сами.</p>
+    </details>
+    <details>
+      <summary id="t-q4">Как сменить язык?</summary>
+      <p id="t-a4">В самом лаунчере есть переключатель «Язык» в правом верхнем углу: Русский / English. Выбор сохраняется.</p>
+    </details>
+  </section>
+
+  <div class="warn" id="t-warn">⚠ Лаунчер unofficial. Используйте на свой страх и риск. Все изменения делаются с бэкапом и могут быть откатаны кнопкой «Вернуть как было».</div>
+</main>
+
+<footer id="t-footer">RinovAMZ · Launcher for Amazing Online · 2026</footer>
+
+<script>
+const T = {
+  ru: {
+    title: 'Лаунчер <b>RinovAMZ</b>',
+    sub: 'Для Amazing Online: 13 серверов, счётчик FPS, пресеты графики и сжатые текстуры. Работает на Windows 7–11.',
+    dl: '⬇ Скачать для Windows',
+    dlNote: 'Файл: RinovAMZ.exe · ~55 КБ · Windows 10/11 (x64)',
+    dlMeta: 'Требуется установленная игра Amazing Online',
+    c1t: '🎮 13 серверов',
+    c1p: 'Актуальный список серверов подгружается с API Amazing Online. Выбор сервера и ник сохраняются.',
+    c2t: '⚡ Оптимизация',
+    c2p: 'Пресеты графики (низкая/средняя/высокая), высокий приоритет процесса, схема питания и отключение эффектов Windows.',
+    c3t: '🖼 Сжатые текстуры',
+    c3p: 'Применение сжатых текстур из папки на рабочем столе с автоматическим бэкапом originals и откатом.',
+    c4t: '📊 FPS-счётчик',
+    c4p: 'Оверлей с реальным FPS (D3DKMT PresentCount) в углу экрана во время игры.',
+    faqTitle: 'Частые вопросы',
+    q1: 'Как установить?',
+    a1: 'Скачайте RinovAMZ.exe и положите его в папку с игрой Amazing Online (рядом с amazing.exe) или запустите из любой папки — лаунчер сам найдёт игру.',
+    q2: 'Нужна ли оригинальная игра?',
+    a2: 'Да, лаунчер запускает установленную игру Amazing Online. Без неё запуск невозможен.',
+    q3: 'Лаунчер блокирует антивирус?',
+    a3: 'Лаунчер меняет настройки графики и системы (эффекты, питание, приоритет) — антивирусы могут ругаться. Это нормально, но решайте сами.',
+    q4: 'Как сменить язык?',
+    a4: 'В самом лаунчере есть переключатель «Язык» в правом верхнем углу: Русский / English. Выбор сохраняется.',
+    warn: '⚠ Лаунчер unofficial. Используйте на свой страх и риск. Все изменения делаются с бэкапом и могут быть откатаны кнопкой «Вернуть как было».',
+    footer: 'RinovAMZ · Launcher for Amazing Online · 2026'
+  },
+  en: {
+    title: '<b>RinovAMZ</b> Launcher',
+    sub: 'For Amazing Online: 13 servers, FPS counter, graphics presets and compressed textures. Works on Windows 7–11.',
+    dl: '⬇ Download for Windows',
+    dlNote: 'File: RinovAMZ.exe · ~55 KB · Windows 10/11 (x64)',
+    dlMeta: 'Installed Amazing Online game required',
+    c1t: '🎮 13 servers',
+    c1p: 'The up-to-date server list is fetched from the Amazing Online API. Server and nick selection are saved.',
+    c2t: '⚡ Optimization',
+    c2p: 'Graphics presets (low/medium/high), high process priority, power plan and disabling Windows visual effects.',
+    c3t: '🖼 Compressed textures',
+    c3p: 'Apply compressed textures from a desktop folder with automatic backup of originals and rollback.',
+    c4t: '📊 FPS counter',
+    c4p: 'Overlay with real FPS (D3DKMT PresentCount) in the corner of the screen while playing.',
+    faqTitle: 'FAQ',
+    q1: 'How to install?',
+    a1: 'Download RinovAMZ.exe and put it in the Amazing Online game folder (next to amazing.exe) or run it from any folder — the launcher will find the game itself.',
+    q2: 'Is the original game required?',
+    a2: 'Yes, the launcher starts the installed Amazing Online game. Without it launching is impossible.',
+    q3: 'Does the antivirus block the launcher?',
+    a3: 'The launcher changes graphics and system settings (effects, power, priority) — antivirus may complain. This is normal, but decide for yourself.',
+    q4: 'How to change the language?',
+    a4: 'The launcher itself has a "Language" switch in the top-right corner: Русский / English. The choice is saved.',
+    warn: '⚠ Unofficial launcher. Use at your own risk. All changes are made with backup and can be rolled back with the "Restore defaults" button.',
+    footer: 'RinovAMZ · Launcher for Amazing Online · 2026'
+  }
+};
+
+function setLang(lang){
+  const d = T[lang] || T.ru;
+  document.getElementById('t-title').innerHTML = d.title;
+  document.getElementById('t-sub').textContent = d.sub;
+  document.getElementById('dlBtn').textContent = d.dl;
+  document.getElementById('t-dlNote').textContent = d.dlNote;
+  document.getElementById('t-dlMeta').textContent = d.dlMeta;
+  document.getElementById('t-c1t').textContent = d.c1t;
+  document.getElementById('t-c1p').textContent = d.c1p;
+  document.getElementById('t-c2t').textContent = d.c2t;
+  document.getElementById('t-c2p').textContent = d.c2p;
+  document.getElementById('t-c3t').textContent = d.c3t;
+  document.getElementById('t-c3p').textContent = d.c3p;
+  document.getElementById('t-c4t').textContent = d.c4t;
+  document.getElementById('t-c4p').textContent = d.c4p;
+  document.getElementById('t-faqTitle').textContent = d.faqTitle;
+  document.getElementById('t-q1').textContent = d.q1;
+  document.getElementById('t-a1').textContent = d.a1;
+  document.getElementById('t-q2').textContent = d.q2;
+  document.getElementById('t-a2').textContent = d.a2;
+  document.getElementById('t-q3').textContent = d.q3;
+  document.getElementById('t-a3').textContent = d.a3;
+  document.getElementById('t-q4').textContent = d.q4;
+  document.getElementById('t-a4').textContent = d.a4;
+  document.getElementById('t-warn').textContent = d.warn;
+  document.getElementById('t-footer').textContent = d.footer;
+  document.documentElement.lang = lang;
+  document.getElementById('btnRu').classList.toggle('active', lang === 'ru');
+  document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+  try { localStorage.setItem('rinovamz_lang', lang); } catch(e){}
+}
+
+(function(){
+  let lang = 'ru';
+  try { lang = localStorage.getItem('rinovamz_lang') || ((navigator.language || 'ru').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en'); } catch(e){}
+  setLang(lang === 'en' ? 'en' : 'ru');
+})();
+</script>
+
+</body>
+</html>
